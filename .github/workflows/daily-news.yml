@@ -45,7 +45,7 @@ jobs:
       - name: Generate today's newspaper and render A4 PDF & PNG
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: gemini-2.5-flash
+          GEMINI_MODEL: gemini-3.5-flash-lite
         run: |
           if [ -n "${{ github.event.inputs.date }}" ]; then
             python scripts/build_issue.py --generate --date "${{ github.event.inputs.date }}"
