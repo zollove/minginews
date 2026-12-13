@@ -12,6 +12,7 @@ import datetime as dt
 import html
 import json
 import os
+import random
 import re
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -42,20 +43,55 @@ BANNED_KEYWORDS = [
     "해킹", "논란", "비판", "규탄", "고발", "파업", "먹튀", "불법", "도박",
 ]
 
-HERO_PRESETS = [
-    {
-        "headerLeft": {"id": "ironman", "label": "아이언맨", "speech": "민기 최고!"},
-        "headerRight": {"id": "spiderman", "label": "스파이더맨", "speech": "출동하자!"},
-        "cornerBottomLeft": {"id": "captain", "label": "캡틴 아메리카", "speech": "용기 팡팡!"},
-        "cornerBottomRight": {"id": "hulk", "label": "헐크", "speech": "힘이 불끈!"},
-    },
-    {
-        "headerLeft": {"id": "captain", "label": "캡틴 아메리카", "speech": "멋진 하루!"},
-        "headerRight": {"id": "hulk", "label": "헐크", "speech": "힘이 쑥쑥!"},
-        "cornerBottomLeft": {"id": "ironman", "label": "아이언맨", "speech": "똑똑 민기!"},
-        "cornerBottomRight": {"id": "spiderman", "label": "스파이더맨", "speech": "야호 신난다!"},
-    },
+HERO_CATALOG = [
+    {"id": "ironman", "label": "아이언맨", "speeches": ["민기 최고!", "똑똑 민기!", "하늘로 슝!"]},
+    {"id": "spiderman", "label": "스파이더맨", "speeches": ["출동하자!", "야호 신난다!", "거미줄 슝!"]},
+    {"id": "hulk", "label": "헐크", "speeches": ["힘이 불끈!", "튼튼 민기!", "으라차차!"]},
+    {"id": "captain", "label": "캡틴 아메리카", "speeches": ["용기 팡팡!", "멋진 하루!", "씩씩하게!"]},
+    {"id": "thor", "label": "토르", "speeches": ["번개 찌릿!", "파워 팡팡!", "천둥 출동!"]},
+    {"id": "blackpanther", "label": "블랙팬서", "speeches": ["와칸다 최고!", "재빠르게!", "멋쟁이 민기!"]},
+    {"id": "doctorstrange", "label": "닥터 스트레인지", "speeches": ["마법 얍!", "신기하지?", "지혜 반짝!"]},
+    {"id": "antman", "label": "앤트맨", "speeches": ["작아져라 뿅!", "커져라 짠!", "개미 친구!"]},
+    {"id": "groot", "label": "베이비 그루트", "speeches": ["나는 그루트!", "새싹 쑥쑥!", "안녕 민기!"]},
+    {"id": "rocket", "label": "로켓", "speeches": ["우주 출발!", "뚝딱뚝딱!", "신나게 가자!"]},
+    {"id": "blackwidow", "label": "블랙 위도우", "speeches": ["척척 해결!", "멋진 도전!", "민기 파이팅!"]},
+    {"id": "hawkeye", "label": "호크아이", "speeches": ["명중 팡!", "집중 반짝!", "딱 맞췄다!"]},
+    {"id": "vision", "label": "비전", "speeches": ["똑똑 박사!", "마음 따뜻!", "잘했어 민기!"]},
+    {"id": "scarletwitch", "label": "스칼렛 위치", "speeches": ["반짝 마법!", "행복 가득!", "소원 뿅!"]},
+    {"id": "captainmarvel", "label": "캡틴 마블", "speeches": ["우주 파워!", "더 높이 슝!", "반짝반짝!"]},
+    {"id": "falcon", "label": "팔콘", "speeches": ["날아올라!", "시원하게 슝!", "어벤져스 고!"]},
 ]
+
+
+def pick_daily_heroes(date_str: str) -> dict:
+    """어제 등장한 4명은 피해서 16명 어벤져스 중 오늘의 4명을 골고루 뽑습니다."""
+    recent_ids: set[str] = set()
+    if ISSUES_DIR.exists():
+        past_files = sorted(p for p in ISSUES_DIR.glob("*.json") if p.stem != date_str)
+        if past_files:
+            try:
+                prev = json.loads(past_files[-1].read_text(encoding="utf-8"))
+                for slot in (prev.get("heroes") or {}).values():
+                    if isinstance(slot, dict) and slot.get("id"):
+                        recent_ids.add(slot["id"])
+            except Exception:
+                pass
+
+    pool = [h for h in HERO_CATALOG if h["id"] not in recent_ids]
+    if len(pool) < 4:
+        pool = list(HERO_CATALOG)
+
+    rng = random.Random(date_str)
+    chosen = rng.sample(pool, 4)
+    slots = ["headerLeft", "headerRight", "cornerBottomLeft", "cornerBottomRight"]
+    result = {}
+    for slot_name, hero in zip(slots, chosen):
+        result[slot_name] = {
+            "id": hero["id"],
+            "label": hero["label"],
+            "speech": rng.choice(hero["speeches"]),
+        }
+    return result
 
 
 def clean_text(text: str) -> str:
@@ -177,7 +213,7 @@ def build_prompt(date_str: str, weekday: str, candidates: list[dict], used_idiom
 3. 역사 기사: 후보 중 박물관·한옥·유물·전통 기사가 있으면 쓰고, 없다면 추상적인 교훈 대신 오늘 날짜({date_str[5:]}) 또는 계절과 어울리는 **구체적인 역사 이야기**(예: 세종대왕과 한글, 이순신 장군 거북선, 옛날 겨울 썰매·팽이 놀이, 최초의 비행기·우주선 등)를 5살 눈높이 5줄로 재미있게 써 주세요.
 4. 각 기사마다 본문에 실제로 등장하는 어려운 단어 **1~2개**만 `words` 배열에 뽑고, 5살이 이해할 아주 쉬운 뜻풀이를 써 주세요. (`word`는 본문 문자열에 정확히 그대로 포함되어 있어야 합니다!)
 5. `cheerMessage`: "민기야, ..." 로 시작하는 따뜻한 아침 응원 1문장 (28자 이내).
-6. `dailyMission`: "오늘의 작은 미션: ..." 으로 시작하는 5살이 오늘 실천할 수 있는 귀여운 미션 1줄 (25자 이내).
+6. `dailyMission`: "오늘의 미션: ..." 으로 시작하는 5살이 오늘 실천할 수 있는 귀여운 미션 1줄 (25자 이내).
 7. `charts`: 오늘 기사 내용 속 숫자나 개념을 아이 눈높이로 비교한 시각자료 **정확히 2개**:
    - 첫 번째 (`column: 1`, `type: "bar"`): 막대그래프 1개 (`items` 4개, 하나는 `highlight: true`)
    - 두 번째 (`column: 2`, `type: "table"`): 비교표 1개 (`headers` 3열, `rows` 3행)
@@ -192,7 +228,7 @@ def build_prompt(date_str: str, weekday: str, candidates: list[dict], used_idiom
 {{
   "weather": "맑고 포근한 하루 · 물 자주 마셔요",
   "cheerMessage": "민기야, ...",
-  "dailyMission": "오늘의 작은 미션: ...",
+  "dailyMission": "오늘의 미션: ...",
   "articles": [
     {{
       "id": "science",
@@ -324,7 +360,7 @@ def generate_today_issue(date_str: str | None = None) -> Path:
         art["sourceUrl"] = cand["link"] if cand else ""
         final_articles.append(art)
 
-    hero_preset = HERO_PRESETS[(issue_number - 1) % len(HERO_PRESETS)]
+    hero_preset = pick_daily_heroes(date_str)
     issue_payload = {
         "date": date_str,
         "weekday": weekday,
@@ -333,7 +369,7 @@ def generate_today_issue(date_str: str | None = None) -> Path:
         "subtitle": "5살 김민기를 위한 매일 아침 어린이 신문",
         "weather": data.get("weather", "오늘도 씩씩하고 건강한 하루 보내요"),
         "cheerMessage": data.get("cheerMessage", "민기야, 오늘도 멋진 하루 보내자!"),
-        "dailyMission": data.get("dailyMission", "오늘의 작은 미션: 가족에게 사랑한다고 말하기"),
+        "dailyMission": data.get("dailyMission", "오늘의 미션: 가족에게 사랑한다고 말하기"),
         "heroes": hero_preset,
         "articles": final_articles,
         "charts": data.get("charts", []),

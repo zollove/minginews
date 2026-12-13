@@ -13,13 +13,15 @@
   const btnPng = document.getElementById('btnPng');
   const btnPrint = document.getElementById('btnPrint');
 
-  // 미니 사전 모달 요소
-  const dictBackdrop = document.getElementById('dictBackdrop');
+  // 미니 사전 플로팅 호버 팝오버 요소
+  const dictPopover = document.getElementById('dictPopover');
   const dictTerm = document.getElementById('dictTerm');
   const dictMeaning = document.getElementById('dictMeaning');
   const dictNaverLink = document.getElementById('dictNaverLink');
   const dictKoreanLink = document.getElementById('dictKoreanLink');
   const dictClose = document.getElementById('dictClose');
+  let activeWordBtn = null;
+  let hideTimer = null;
 
   // PWA 설치 배너
   const installBanner = document.getElementById('installBanner');
@@ -36,17 +38,53 @@
     return res.json();
   }
 
-  function openDictionary(word, meaning) {
+  function positionPopover(targetEl) {
+    const rect = targetEl.getBoundingClientRect();
+    const margin = 10;
+    const popW = dictPopover.offsetWidth || 290;
+    const popH = dictPopover.offsetHeight || 135;
+
+    let left = rect.left + rect.width / 2 - popW / 2;
+    left = Math.max(margin, Math.min(left, window.innerWidth - popW - margin));
+
+    // 기본은 단어 바로 위, 공간 부족 시 단어 바로 아래
+    let top = rect.top - popH - 8;
+    if (top < margin) {
+      top = rect.bottom + 8;
+    }
+    if (top + popH > window.innerHeight - margin) {
+      top = Math.max(margin, window.innerHeight - popH - margin);
+    }
+
+    dictPopover.style.left = `${Math.round(left)}px`;
+    dictPopover.style.top = `${Math.round(top)}px`;
+  }
+
+  function openDictionary(targetEl) {
+    clearTimeout(hideTimer);
+    const word = targetEl.dataset.word || '';
+    const meaning = targetEl.dataset.meaning || '';
+    activeWordBtn = targetEl;
     dictTerm.textContent = word;
     dictMeaning.textContent = meaning;
     const encoded = encodeURIComponent(word);
     dictNaverLink.href = `https://ko.dict.naver.com/#/search?query=${encoded}`;
     dictKoreanLink.href = `https://stdict.korean.go.kr/search/searchResult.do?searchKeyword=${encoded}`;
-    dictBackdrop.classList.add('open');
+    dictPopover.classList.add('open');
+    dictPopover.setAttribute('aria-hidden', 'false');
+    positionPopover(targetEl);
   }
 
   function closeDictionary() {
-    dictBackdrop.classList.remove('open');
+    clearTimeout(hideTimer);
+    activeWordBtn = null;
+    dictPopover.classList.remove('open');
+    dictPopover.setAttribute('aria-hidden', 'true');
+  }
+
+  function scheduleCloseDictionary() {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(closeDictionary, 180);
   }
 
   function fitA4Preview() {
@@ -126,18 +164,48 @@
     }
   }
 
-  // 이벤트 바인딩
+  // 이벤트 바인딩: 모바일 터치/클릭 + 데스크톱 마우스 호버 모두 지원
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('.dict-word');
     if (btn) {
       e.preventDefault();
-      openDictionary(btn.dataset.word || '', btn.dataset.meaning || '');
+      e.stopPropagation();
+      if (activeWordBtn === btn && dictPopover.classList.contains('open')) {
+        closeDictionary();
+      } else {
+        openDictionary(btn);
+      }
+      return;
+    }
+    if (!e.target.closest('#dictPopover')) {
+      closeDictionary();
     }
   });
 
+  document.addEventListener('mouseover', (e) => {
+    const btn = e.target.closest('.dict-word');
+    if (btn) {
+      openDictionary(btn);
+    }
+  });
+
+  document.addEventListener('mouseout', (e) => {
+    const btn = e.target.closest('.dict-word');
+    if (btn && !dictPopover.contains(e.relatedTarget)) {
+      scheduleCloseDictionary();
+    }
+  });
+
+  dictPopover.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+  dictPopover.addEventListener('mouseleave', scheduleCloseDictionary);
   dictClose.addEventListener('click', closeDictionary);
-  dictBackdrop.addEventListener('click', (e) => {
-    if (e.target === dictBackdrop) closeDictionary();
+  window.addEventListener('scroll', () => {
+    if (activeWordBtn && dictPopover.classList.contains('open')) {
+      positionPopover(activeWordBtn);
+    }
+  }, { passive: true });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDictionary();
   });
 
   btnModeMobile.addEventListener('click', () => setMode('mobile'));

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="56" fill="#FFEBEE" stroke="#AD1457" stroke-width="3"/>
+  <!-- Flowing Auburn Hair -->
+  <path d="M25 60 C25 22, 95 22, 95 60 L96 90 C84 95, 78 86, 78 76 L42 76 C42 86, 36 95, 24 90 Z" fill="#8D4E3B" stroke="#0F2557" stroke-width="2.3"/>
+  <!-- Face -->
+  <ellipse cx="60" cy="60" rx="22" ry="24" fill="#FFE0B2" stroke="#0F2557" stroke-width="2.2"/>
+  <!-- Iconic Scarlet Crown Tiara -->
+  <path d="M36 52 L39 36 L52 44 L60 22 L68 44 L81 36 L84 52 L73 48 L60 54 L47 48 Z" fill="#D50000" stroke="#0F2557" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Eyes & Smile -->
+  <circle cx="51" cy="62" r="3" fill="#0F2557"/>
+  <circle cx="69" cy="62" r="3" fill="#0F2557"/>
+  <path d="M54 73 Q60 78 66 73" fill="none" stroke="#AD1457" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Red Magic Sparkles -->
+  <circle cx="24" cy="36" r="5" fill="#FF1744" opacity="0.85"/>
+  <circle cx="96" cy="36" r="5" fill="#FF1744" opacity="0.85"/>
+</svg>

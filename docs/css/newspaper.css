@@ -467,7 +467,7 @@
   .app-toolbar,
   .install-banner,
   .mobile-view,
-  .dict-modal-backdrop,
+  .dict-popover,
   .preview-hint {
     display: none !important;
   }

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="56" fill="#E3F2FD" stroke="#1565C0" stroke-width="3"/>
+  <!-- Helmet Wings -->
+  <path d="M24 50 L14 30 L34 38 L36 52 Z" fill="#FFFFFF" stroke="#0F2557" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M96 50 L106 30 L86 38 L84 52 Z" fill="#FFFFFF" stroke="#0F2557" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Silver Helmet -->
+  <path d="M32 54 C32 30, 88 30, 88 54 L85 60 L35 60 Z" fill="#CFD8DC" stroke="#0F2557" stroke-width="2.5"/>
+  <rect x="56" y="34" width="8" height="26" fill="#ECEFF1" stroke="#0F2557" stroke-width="1.5"/>
+  <!-- Face -->
+  <path d="M37 58 L83 58 L80 82 C78 94, 42 94, 40 82 Z" fill="#FFE0B2" stroke="#0F2557" stroke-width="2.3"/>
+  <!-- Golden Beard -->
+  <path d="M40 76 Q60 95 80 76 L76 88 Q60 99 44 88 Z" fill="#FFD54F" stroke="#0F2557" stroke-width="1.8"/>
+  <!-- Eyes & Smile -->
+  <circle cx="49" cy="67" r="3" fill="#0F2557"/>
+  <circle cx="71" cy="67" r="3" fill="#0F2557"/>
+  <path d="M53 77 Q60 82 67 77" fill="none" stroke="#0F2557" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Lightning bolt -->
+  <polygon points="62,15 54,28 60,28 56,37 68,24 62,24" fill="#FFD600" stroke="#0F2557" stroke-width="1.3"/>
+</svg>

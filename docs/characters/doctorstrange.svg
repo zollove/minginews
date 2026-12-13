@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="56" fill="#FFF8E1" stroke="#BF360C" stroke-width="3"/>
+  <!-- Cloak High Collar -->
+  <path d="M22 68 L30 34 L48 56 L72 56 L90 34 L98 68 L84 96 L36 96 Z" fill="#C62828" stroke="#0F2557" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Blue Tunic -->
+  <path d="M38 78 L82 78 L80 97 L40 97 Z" fill="#1565C0" stroke="#0F2557" stroke-width="2"/>
+  <!-- Face -->
+  <ellipse cx="60" cy="56" rx="22" ry="25" fill="#FFE0B2" stroke="#0F2557" stroke-width="2.3"/>
+  <!-- Hair with Silver Temples -->
+  <path d="M38 52 C38 28, 82 28, 82 52 C74 42, 46 42, 38 52 Z" fill="#263238"/>
+  <path d="M38 48 L43 52 M82 48 L77 52" stroke="#CFD8DC" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Eyes & Goatee -->
+  <circle cx="52" cy="56" r="2.8" fill="#0F2557"/>
+  <circle cx="68" cy="56" r="2.8" fill="#0F2557"/>
+  <path d="M54 67 Q60 72 66 67" fill="none" stroke="#263238" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M56 75 L60 79 L64 75" fill="#263238"/>
+  <!-- Eye of Agamotto -->
+  <ellipse cx="60" cy="88" rx="9" ry="6" fill="#FFD54F" stroke="#0F2557" stroke-width="1.8"/>
+  <circle cx="60" cy="88" r="3.2" fill="#00E676" stroke="#1B5E20" stroke-width="1"/>
+</svg>

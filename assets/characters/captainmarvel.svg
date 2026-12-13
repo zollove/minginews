@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="56" fill="#E3F2FD" stroke="#0F2557" stroke-width="3"/>
+  <!-- Blue & Red Cosmic Emblem -->
+  <circle cx="60" cy="60" r="45" fill="#1565C0" stroke="#0F2557" stroke-width="2.5"/>
+  <path d="M16 60 A44 44 0 0 1 104 60 Z" fill="#D32F2F"/>
+  <!-- Gold Stripes -->
+  <rect x="16" y="55" width="88" height="10" fill="#FFD54F" stroke="#0F2557" stroke-width="1.8"/>
+  <!-- 8-Point Hala Star -->
+  <polygon points="60,20 67,48 96,42 74,60 96,78 67,72 60,100 53,72 24,78 46,60 24,42 53,48" fill="#FFD54F" stroke="#0F2557" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="60" cy="60" r="8" fill="#FFF8E1"/>
+</svg>

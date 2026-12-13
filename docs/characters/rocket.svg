@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="56" fill="#FFF3E0" stroke="#E65100" stroke-width="3"/>
+  <!-- Raccoon Ears -->
+  <polygon points="34,44 26,22 48,34" fill="#8D6E63" stroke="#0F2557" stroke-width="2.3" stroke-linejoin="round"/>
+  <polygon points="86,44 94,22 72,34" fill="#8D6E63" stroke="#0F2557" stroke-width="2.3" stroke-linejoin="round"/>
+  <!-- Face -->
+  <ellipse cx="60" cy="62" rx="31" ry="27" fill="#A1887F" stroke="#0F2557" stroke-width="2.5"/>
+  <!-- Raccoon Eye Mask -->
+  <ellipse cx="47" cy="58" rx="12" ry="9" fill="#3E2723"/>
+  <ellipse cx="73" cy="58" rx="12" ry="9" fill="#3E2723"/>
+  <!-- White Cheeks & Snout -->
+  <ellipse cx="60" cy="73" rx="16" ry="12" fill="#FFF8E1"/>
+  <!-- Eyes -->
+  <circle cx="48" cy="58" r="3.6" fill="#FFFFFF"/>
+  <circle cx="72" cy="58" r="3.6" fill="#FFFFFF"/>
+  <circle cx="48.5" cy="58" r="2" fill="#111111"/>
+  <circle cx="71.5" cy="58" r="2" fill="#111111"/>
+  <!-- Nose & Cheeky Grin -->
+  <ellipse cx="60" cy="69" rx="5" ry="3.5" fill="#1B1B1B"/>
+  <path d="M52 77 Q60 83 68 77" fill="none" stroke="#1B1B1B" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Orange Spacesuit Collar -->
+  <path d="M36 89 Q60 99 84 89 L80 99 Q60 106 40 99 Z" fill="#FB8C00" stroke="#0F2557" stroke-width="2"/>
+</svg>

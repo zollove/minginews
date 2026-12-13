@@ -25,7 +25,24 @@ DOCS_CHAR_DIR = DOCS_DIR / "characters"
 DOCS_ICONS_DIR = DOCS_DIR / "icons"
 DOCS_EXPORTS_DIR = DOCS_DIR / "exports"
 
-HERO_IDS = ["ironman", "spiderman", "hulk", "captain"]
+HERO_IDS = [
+    "ironman",
+    "spiderman",
+    "hulk",
+    "captain",
+    "thor",
+    "blackpanther",
+    "doctorstrange",
+    "antman",
+    "groot",
+    "rocket",
+    "blackwidow",
+    "hawkeye",
+    "vision",
+    "scarletwitch",
+    "captainmarvel",
+    "falcon",
+]
 
 PWA_ICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>

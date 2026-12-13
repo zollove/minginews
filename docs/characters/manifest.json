@@ -2,5 +2,17 @@
   "ironman": "./characters/ironman.svg",
   "spiderman": "./characters/spiderman.svg",
   "hulk": "./characters/hulk.svg",
-  "captain": "./characters/captain.svg"
+  "captain": "./characters/captain.svg",
+  "thor": "./characters/thor.svg",
+  "blackpanther": "./characters/blackpanther.svg",
+  "doctorstrange": "./characters/doctorstrange.svg",
+  "antman": "./characters/antman.svg",
+  "groot": "./characters/groot.svg",
+  "rocket": "./characters/rocket.svg",
+  "blackwidow": "./characters/blackwidow.svg",
+  "hawkeye": "./characters/hawkeye.svg",
+  "vision": "./characters/vision.svg",
+  "scarletwitch": "./characters/scarletwitch.svg",
+  "captainmarvel": "./characters/captainmarvel.svg",
+  "falcon": "./characters/falcon.svg"
 }

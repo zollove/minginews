@@ -12,6 +12,10 @@ window.MingiRenderer = (() => {
       .replace(/'/g, '&#39;');
   }
 
+  function formatMission(text) {
+    return String(text || '').replace('오늘의 작은 미션', '오늘의 미션');
+  }
+
   function formatKoreanDate(isoDate, weekday) {
     const parts = (isoDate || '').split('-');
     if (parts.length !== 3) return isoDate;
@@ -210,7 +214,7 @@ window.MingiRenderer = (() => {
 
         <section class="np-mission-bar">
           <div class="np-cheer">★ ${escapeHtml(issue.cheerMessage)}</div>
-          <div class="np-mission">${escapeHtml(issue.dailyMission)}</div>
+          <div class="np-mission">${escapeHtml(formatMission(issue.dailyMission))}</div>
         </section>
 
         <main class="np-columns">
@@ -327,10 +331,8 @@ window.MingiRenderer = (() => {
             <img src="${escapeHtml(heroAssetSrc(rightH.id, assetManifest))}" alt="히어로2" />
           </div>
         </div>
-        <div class="m-mission-box">🎯 ${escapeHtml(issue.dailyMission)}</div>
+        <div class="m-mission-box">🎯 ${escapeHtml(formatMission(issue.dailyMission))}</div>
       </section>
-
-      <p class="m-dict-tip">💡 본문의 <strong>파란 밑줄 단어</strong>를 누르면 쉬운 뜻과 국어사전 링크가 바로 열려요!</p>
 
       ${articlesHtml}
       ${chartsHtml}

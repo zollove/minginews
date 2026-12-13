@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="56" fill="#FFEBEE" stroke="#B71C1C" stroke-width="3"/>
+  <!-- Antennae -->
+  <line x1="42" y1="30" x2="34" y2="17" stroke="#455A64" stroke-width="3" stroke-linecap="round"/>
+  <line x1="78" y1="30" x2="86" y2="17" stroke="#455A64" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="34" cy="17" r="3.5" fill="#D32F2F"/>
+  <circle cx="86" cy="17" r="3.5" fill="#D32F2F"/>
+  <!-- Silver Helmet -->
+  <path d="M32 54 C32 26, 88 26, 88 54 L86 78 C84 94, 36 94, 34 78 Z" fill="#B0BEC5" stroke="#0F2557" stroke-width="2.5"/>
+  <!-- Center Ridge -->
+  <rect x="54" y="29" width="12" height="24" rx="4" fill="#37474F" stroke="#0F2557" stroke-width="1.5"/>
+  <!-- Big Red Goggle Eyes -->
+  <ellipse cx="46" cy="58" rx="11" ry="8" fill="#E53935" stroke="#0F2557" stroke-width="2.3"/>
+  <ellipse cx="74" cy="58" rx="11" ry="8" fill="#E53935" stroke="#0F2557" stroke-width="2.3"/>
+  <ellipse cx="43" cy="55" rx="3" ry="1.8" fill="#FFCDD2"/>
+  <ellipse cx="71" cy="55" rx="3" ry="1.8" fill="#FFCDD2"/>
+  <!-- Respirator Mouthpiece -->
+  <rect x="44" y="72" width="32" height="16" rx="7" fill="#546E7A" stroke="#0F2557" stroke-width="2"/>
+  <circle cx="52" cy="80" r="2.5" fill="#ECEFF1"/>
+  <circle cx="60" cy="80" r="2.5" fill="#ECEFF1"/>
+  <circle cx="68" cy="80" r="2.5" fill="#ECEFF1"/>
+</svg>
