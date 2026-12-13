@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="56" fill="#E3F2FD" stroke="#0F2557" stroke-width="3"/>
+  <!-- Iconic Shield -->
+  <circle cx="60" cy="60" r="44" fill="#D32F2F" stroke="#0F2557" stroke-width="2.5"/>
+  <circle cx="60" cy="60" r="34" fill="#FFFFFF" stroke="#0F2557" stroke-width="1.5"/>
+  <circle cx="60" cy="60" r="25" fill="#D32F2F" stroke="#0F2557" stroke-width="1.5"/>
+  <circle cx="60" cy="60" r="16" fill="#1565C0" stroke="#0F2557" stroke-width="1.5"/>
+  <!-- Center Star -->
+  <polygon points="60,46 63.8,55.2 73.5,55.6 66,61.8 68.5,71.2 60,66 51.5,71.2 54,61.8 46.5,55.6 56.2,55.2" fill="#FFFFFF"/>
+</svg>

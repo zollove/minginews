@@ -1,0 +1,6 @@
+{
+  "ironman": "./characters/ironman.svg",
+  "spiderman": "./characters/spiderman.svg",
+  "hulk": "./characters/hulk.svg",
+  "captain": "./characters/captain.svg"
+}

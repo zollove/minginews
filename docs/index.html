@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f2557" />
+  <meta name="description" content="매일 아침 8시, 5살 김민기를 위한 어린이 일간 신문 민기 일보" />
+  <title>민기 일보 - 5살 어린이 일간 신문</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/newspaper.css" />
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-top">
+      <div class="app-brand">
+        <div>
+          <h1 class="app-brand-title">📰 민기 일보</h1>
+          <span class="app-brand-sub">매일 아침 8시 · 5살 김민기 전용 신문</span>
+        </div>
+      </div>
+      <select id="issueSelect" class="issue-select" aria-label="발행 날짜 선택"></select>
+    </div>
+  </header>
+
+  <nav class="app-toolbar">
+    <div class="app-toolbar-inner">
+      <div class="mode-tabs" role="tablist">
+        <button type="button" id="btnModeMobile" class="mode-btn active">📱 읽기 모드</button>
+        <button type="button" id="btnModePaper" class="mode-btn">🗞️ A4 신문 보기</button>
+      </div>
+      <div class="export-actions">
+        <a id="btnPdf" class="action-btn primary" href="./exports/2026-12-13.pdf" target="_blank" rel="noopener">🖨️ PDF 인쇄</a>
+        <a id="btnPng" class="action-btn" href="./exports/2026-12-13.png" target="_blank" rel="noopener">🖼️ 이미지 저장</a>
+        <button type="button" id="btnPrint" class="action-btn">📄 바로 인쇄</button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="installBanner" class="install-banner">
+    <div class="install-card">
+      <p>📲 홈 화면에 <strong>민기 일보</strong> 앱 아이콘을 설치하면 매일 아침 바로 열 수 있어요!</p>
+      <button type="button" id="btnInstallPwa" class="action-btn primary">앱 설치</button>
+    </div>
+  </div>
+
+  <main id="mobileView" class="mobile-view">
+    <div class="m-article-card"><p>오늘의 민기 일보를 불러오고 있어요...</p></div>
+  </main>
+
+  <section id="a4PreviewWrapper" class="a4-preview-wrapper">
+    <p class="preview-hint">실제 A4 1장 2단 인쇄 모양이에요! 단어를 터치하면 미니 사전이 열립니다.</p>
+    <div id="a4ScaleBox" class="a4-scale-box"></div>
+  </section>
+
+  <!-- 미니 사전 모달 -->
+  <div id="dictBackdrop" class="dict-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dictTerm">
+    <div class="dict-modal">
+      <div class="dict-modal-top">
+        <span class="dict-badge">📖 민기 미니 사전</span>
+        <button type="button" id="dictClose" class="dict-close" aria-label="닫기">✕</button>
+      </div>
+      <h2 id="dictTerm" class="dict-term"></h2>
+      <p id="dictMeaning" class="dict-meaning"></p>
+      <div class="dict-links">
+        <a id="dictNaverLink" class="dict-link-btn naver" href="#" target="_blank" rel="noopener">🔍 네이버 국어사전에서 더 보기</a>
+        <a id="dictKoreanLink" class="dict-link-btn korean" href="#" target="_blank" rel="noopener">📚 국립국어원 표준국어대사전 보기</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/renderer.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

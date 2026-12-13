@@ -1,0 +1,548 @@
+/* ============================================================
+   민기 일보 - 안드로이드 PWA 모바일 미니앱 UI 스타일
+   ============================================================ */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: #eef2f8;
+  color: #111111;
+  font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 상단 앱 바 ---------- */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #0f2557;
+  color: #ffffff;
+  padding: 12px 14px 10px 14px;
+  box-shadow: 0 2px 10px rgba(15, 37, 87, 0.2);
+}
+
+.app-header-top {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.app-brand-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+}
+
+.app-brand-sub {
+  font-size: 11px;
+  opacity: 0.85;
+  display: block;
+}
+
+.issue-select {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  max-width: 150px;
+  flex-shrink: 0;
+}
+
+.issue-select option {
+  color: #111111;
+  background: #ffffff;
+}
+
+/* ---------- 액션 툴바 ---------- */
+.app-toolbar {
+  background: #ffffff;
+  border-bottom: 1px solid #d5dfef;
+  padding: 9px 12px;
+}
+
+.app-toolbar-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mode-tabs {
+  display: inline-flex;
+  background: #edf2fa;
+  padding: 3px;
+  border-radius: 10px;
+  gap: 3px;
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: #0f2557;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.mode-btn.active {
+  background: #0f2557;
+  color: #ffffff;
+}
+
+.export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  border: 1.2px solid #0f2557;
+  background: #ffffff;
+  color: #0f2557;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 11px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.action-btn.primary {
+  background: #0f2557;
+  color: #ffffff;
+}
+
+.action-btn:active {
+  transform: scale(0.98);
+}
+
+/* ---------- PWA 설치 안내 배너 ---------- */
+.install-banner {
+  max-width: 860px;
+  margin: 10px auto 0 auto;
+  padding: 0 12px;
+  display: none;
+}
+
+.install-banner.show {
+  display: block;
+}
+
+.install-card {
+  background: #ffffff;
+  border: 1.5px solid #0f2557;
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.install-card p {
+  margin: 0;
+  font-size: 13px;
+  color: #111111;
+  font-weight: 600;
+}
+
+/* ---------- 모바일 읽기 모드 ---------- */
+.mobile-view {
+  max-width: 720px;
+  margin: 12px auto 40px auto;
+  padding: 0 12px;
+}
+
+.m-hero-banner {
+  background: #ffffff;
+  border: 1.5px solid #0f2557;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(15, 37, 87, 0.06);
+}
+
+.m-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.m-banner-top > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+
+.m-banner-heroes {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.m-banner-heroes img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.m-date-pill {
+  display: inline-block;
+  background: #edf3ff;
+  color: #0f2557;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 99px;
+  margin-bottom: 6px;
+}
+
+.m-cheer-text {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f2557;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.m-mission-box {
+  margin-top: 10px;
+  background: #f3f6fc;
+  border-left: 4px solid #0f2557;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.m-dict-tip {
+  margin: 0 0 12px 0;
+  font-size: 12.5px;
+  color: #2c4373;
+  background: #e9f0ff;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.m-article-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(15, 37, 87, 0.06);
+  border: 1px solid #dce5f4;
+}
+
+.m-cat {
+  display: inline-block;
+  background: #0f2557;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 6px;
+  margin-bottom: 7px;
+}
+
+.m-article-title {
+  margin: 0 0 10px 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f2557;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+.m-photo {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #d4ddec;
+  display: block;
+}
+
+.m-caption {
+  font-size: 11.5px;
+  color: #555555;
+  margin: 5px 0 10px 0;
+}
+
+.m-body {
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: #111111;
+  margin: 0;
+  word-break: keep-all;
+}
+
+.m-word-chips {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #d4ddec;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.m-word-chips-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f2557;
+}
+
+.m-word-chip {
+  border: 1px solid #0f2557;
+  background: #f4f7fd;
+  color: #0f2557;
+  border-radius: 99px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.m-visual-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 15px 16px;
+  margin-bottom: 14px;
+  border: 1px solid #dce5f4;
+  border-top: 4px solid #0f2557;
+}
+
+.m-visual-card h3 {
+  margin: 0 0 10px 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f2557;
+}
+
+.m-wisdom-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.m-wisdom-card {
+  background: #ffffff;
+  border: 1.5px solid #0f2557;
+  border-radius: 16px;
+  padding: 15px 16px;
+}
+
+.m-wisdom-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.m-wisdom-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f2557;
+}
+
+.m-wisdom-head img {
+  width: 38px;
+  height: 38px;
+}
+
+.m-hanja-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.m-hanja-cell {
+  background: #f4f7fd;
+  border: 1.2px solid #0f2557;
+  border-radius: 10px;
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.m-hanja-char {
+  display: block;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 24px;
+  font-weight: 900;
+  color: #0f2557;
+}
+
+.m-hanja-huneum {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #111111;
+  margin-top: 3px;
+}
+
+/* ---------- A4 신문 미리보기 모드 ---------- */
+.a4-preview-wrapper {
+  display: none;
+  padding: 14px 10px 40px 10px;
+  overflow-x: hidden;
+}
+
+.a4-preview-wrapper.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.preview-hint {
+  font-size: 12.5px;
+  color: #243b6b;
+  margin: 0 0 10px 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+.a4-scale-box {
+  transform-origin: top center;
+  box-shadow: 0 10px 30px rgba(15, 37, 87, 0.18);
+  border-radius: 2px;
+  background: #ffffff;
+}
+
+/* ---------- 미니 사전 팝업 (Bottom Sheet / Modal) ---------- */
+.dict-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 25, 45, 0.55);
+  z-index: 100;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+}
+
+.dict-modal-backdrop.open {
+  display: flex;
+}
+
+@media (min-width: 640px) {
+  .dict-modal-backdrop {
+    align-items: center;
+  }
+}
+
+.dict-modal {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 20px 18px 18px 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+  border-top: 5px solid #0f2557;
+}
+
+.dict-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.dict-badge {
+  font-size: 12px;
+  font-weight: 800;
+  color: #0f2557;
+  background: #e9f0ff;
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+
+.dict-close {
+  border: none;
+  background: #eef2f8;
+  color: #111111;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dict-term {
+  margin: 0 0 8px 0;
+  font-size: 22px;
+  font-weight: 900;
+  color: #0f2557;
+}
+
+.dict-meaning {
+  margin: 0 0 16px 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: #111111;
+  word-break: keep-all;
+}
+
+.dict-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dict-link-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  padding: 11px 14px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dict-link-btn.naver {
+  background: #0f2557;
+  color: #ffffff;
+}
+
+.dict-link-btn.korean {
+  background: #eef3fb;
+  color: #0f2557;
+  border: 1px solid #b8c7e0;
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="56" fill="#E8F5E9" stroke="#2E7D32" stroke-width="3"/>
+  <!-- Head -->
+  <rect x="31" y="32" width="58" height="64" rx="18" fill="#43A047" stroke="#0F2557" stroke-width="2.5"/>
+  <!-- Hair -->
+  <path d="M30 46 C30 24, 90 24, 90 46 L84 42 L76 47 L68 40 L60 47 L52 40 L44 47 L36 42 Z" fill="#1B1B1B"/>
+  <!-- Determined Brows -->
+  <path d="M41 54 L54 58" stroke="#1B1B1B" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M79 54 L66 58" stroke="#1B1B1B" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Eyes -->
+  <circle cx="48" cy="62" r="3.5" fill="#111111"/>
+  <circle cx="72" cy="62" r="3.5" fill="#111111"/>
+  <!-- Big Friendly Grin -->
+  <path d="M44 74 Q60 85 76 74 Z" fill="#FFFFFF" stroke="#1B1B1B" stroke-width="2.2"/>
+  <line x1="52" y1="75" x2="52" y2="80" stroke="#1B1B1B" stroke-width="1.2"/>
+  <line x1="60" y1="75" x2="60" y2="81" stroke="#1B1B1B" stroke-width="1.2"/>
+  <line x1="68" y1="75" x2="68" y2="80" stroke="#1B1B1B" stroke-width="1.2"/>
+</svg>

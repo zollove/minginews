@@ -1,0 +1,356 @@
+"""
+민기 일보 - 매일 아침 8시(KST) 자동 기사 수집 & 5살 맞춤 신문 생성기
+- 연합뉴스 RSS에서 실제 뉴스 & 실제 보도사진 수집
+- 어린이에게 부적합한 사건·사고·정치 갈등 기사 자동 제외
+- Google Gemini API로 5살 김민기 맞춤 6개 분야(시사·경제·문화·역사·스포츠·과학) 기사,
+  어려운 단어 미니 사전, 표·그래프, 사자성어(한자 훈음), 속담, 응원+작은 미션 생성
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import html
+import json
+import os
+import re
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DOCS_DIR = ROOT_DIR / "docs"
+ISSUES_DIR = DOCS_DIR / "data" / "issues"
+INDEX_PATH = DOCS_DIR / "data" / "index.json"
+
+KST = dt.timezone(dt.timedelta(hours=9))
+WEEKDAYS_KO = ["월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"]
+
+RSS_FEEDS = {
+    "시사": "https://www.yna.co.kr/rss/society.xml",
+    "경제": "https://www.yna.co.kr/rss/economy.xml",
+    "문화": "https://www.yna.co.kr/rss/culture.xml",
+    "스포츠": "https://www.yna.co.kr/rss/sports.xml",
+    "과학": "https://www.yna.co.kr/rss/industry.xml",
+    "세계": "https://www.yna.co.kr/rss/international.xml",
+}
+
+BANNED_KEYWORDS = [
+    "사망", "살인", "폭행", "폭발", "화재", "추락", "충돌", "침수", "실종", "부상",
+    "체포", "구속", "징역", "재판", "검찰", "경찰", "혐의", "사기", "마약", "음주",
+    "탄핵", "정당", "국힘", "민주당", "대통령", "국회", "선거", "의원", "공천",
+    "전쟁", "미사일", "공습", "테러", "별세", "부고", "자살", "성폭력", "학대",
+    "해킹", "논란", "비판", "규탄", "고발", "파업", "먹튀", "불법", "도박",
+]
+
+HERO_PRESETS = [
+    {
+        "headerLeft": {"id": "ironman", "label": "아이언맨", "speech": "민기 최고!"},
+        "headerRight": {"id": "spiderman", "label": "스파이더맨", "speech": "출동하자!"},
+        "cornerBottomLeft": {"id": "captain", "label": "캡틴 아메리카", "speech": "용기 팡팡!"},
+        "cornerBottomRight": {"id": "hulk", "label": "헐크", "speech": "힘이 불끈!"},
+    },
+    {
+        "headerLeft": {"id": "captain", "label": "캡틴 아메리카", "speech": "멋진 하루!"},
+        "headerRight": {"id": "hulk", "label": "헐크", "speech": "힘이 쑥쑥!"},
+        "cornerBottomLeft": {"id": "ironman", "label": "아이언맨", "speech": "똑똑 민기!"},
+        "cornerBottomRight": {"id": "spiderman", "label": "스파이더맨", "speech": "야호 신난다!"},
+    },
+]
+
+
+def clean_text(text: str) -> str:
+    text = html.unescape(text or "")
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def fetch_rss_candidates() -> list[dict]:
+    candidates: list[dict] = []
+    seen_titles: set[str] = set()
+    idx = 1
+
+    for feed_cat, url in RSS_FEEDS.items():
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (MingiNewsBot/1.0)"})
+            raw = urllib.request.urlopen(req, timeout=12).read()
+            root = ET.fromstring(raw)
+        except Exception as exc:
+            print(f"[RSS 경고] {feed_cat} 피드 수집 실패: {exc}")
+            continue
+
+        picked_for_cat = 0
+        for item in root.findall(".//item"):
+            title = clean_text(item.findtext("title") or "")
+            desc = clean_text(item.findtext("description") or "")
+            link = (item.findtext("link") or "").strip()
+            if not title or title in seen_titles:
+                continue
+            if title.startswith("[게시판]") or title.startswith("[인사]") or title.startswith("[부고]") or "헤드라인" in title:
+                continue
+            if any(bad in title or bad in desc for bad in BANNED_KEYWORDS):
+                continue
+
+            img_url = ""
+            for child in item:
+                if "content" in child.tag and child.attrib.get("url"):
+                    img_url = child.attrib["url"].strip()
+                    break
+            if not img_url:
+                continue
+
+            seen_titles.add(title)
+            candidates.append(
+                {
+                    "cid": f"C{idx}",
+                    "feedCategory": feed_cat,
+                    "title": title,
+                    "summary": desc[:260],
+                    "link": link,
+                    "imageUrl": img_url,
+                }
+            )
+            idx += 1
+            picked_for_cat += 1
+            if picked_for_cat >= 8:
+                break
+
+    print(f"[RSS 수집 완료] 어린이 안전 후보 기사 {len(candidates)}건")
+    return candidates
+
+
+def load_used_wisdom() -> tuple[list[str], list[str]]:
+    used_idioms: list[str] = []
+    used_proverbs: list[str] = []
+    if not ISSUES_DIR.exists():
+        return used_idioms, used_proverbs
+    for p in sorted(ISSUES_DIR.glob("*.json")):
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+            if d.get("idiom", {}).get("hanja"):
+                used_idioms.append(d["idiom"]["hanja"])
+            if d.get("proverb", {}).get("text"):
+                used_proverbs.append(d["proverb"]["text"])
+        except Exception:
+            pass
+    return used_idioms[-30:], used_proverbs[-30:]
+
+
+def download_image(url: str, dst_path: Path) -> bool:
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        data = urllib.request.urlopen(req, timeout=15).read()
+        if len(data) < 3000:
+            return False
+        dst_path.parent.mkdir(parents=True, exist_ok=True)
+        dst_path.write_bytes(data)
+        return True
+    except Exception as exc:
+        print(f"[이미지 다운로드 실패] {url}: {exc}")
+        return False
+
+
+def build_prompt(date_str: str, weekday: str, candidates: list[dict], used_idioms: list[str], used_proverbs: list[str]) -> str:
+    cand_lines = "\n".join(
+        f"- [{c['cid']}] ({c['feedCategory']}) {c['title']} :: {c['summary']}"
+        for c in candidates
+    )
+    return f"""당신은 5살 어린이 '김민기'를 위해 매일 아침 어린이 일간 신문 <민기 일보>를 만드는 따뜻한 아동 신문 편집장입니다.
+오늘 날짜는 {date_str} ({weekday})입니다.
+
+아래 [오늘의 실제 뉴스 후보] 중에서 5살 아이가 호기심을 느끼고 배울 점이 있는 밝고 유익한 기사를 골라 **정확히 6개** 작성해 주세요.
+분야는 반드시 **과학, 시사, 경제, 문화, 스포츠, 역사** 6개를 각각 1개씩 골고루 구성하세요.
+(역사 기사는 후보 중 박물관·문화유산·전통·도시 역사 기사가 있으면 그것을 쓰고, 없다면 오늘 날짜({date_str[5:]})와 관련된 어린이용 '오늘의 역사' 이야기로 작성하면서 어울리는 후보 사진 cid를 연결하거나 imageCid를 null로 두세요.)
+
+[작성 규칙]
+1. 대상: 만 5세 '김민기' 어린이. 다정하고 쉬운 해요체 사용.
+2. 각 기사 본문(`body`)은 **정확히 4~5개의 알찬 문장** 배열로 작성하세요. (A4 1장 2단에 예쁘게 들어가도록 각 문장은 너무 길지 않게 35~55자 내외로 작성)
+3. 각 기사마다 본문에 실제로 등장하는 어려운 단어 **2~3개**를 `words` 배열에 뽑고, 5살이 이해할 쉬운 뜻풀이를 써 주세요. (`word`는 본문 문자열에 정확히 그대로 포함되어 있어야 합니다!)
+4. `cheerMessage`: "민기야, ..." 로 시작하는 따뜻한 아침 응원 1문장.
+5. `dailyMission`: "오늘의 작은 미션: ..." 으로 시작하는 5살이 오늘 실천할 수 있는 귀여운 미션 1줄.
+6. `charts`: 오늘 기사 내용 속 숫자나 개념을 아이 눈높이로 비교한 시각자료 **정확히 2개**:
+   - 첫 번째 (`column: 1`, `type: "bar"`): 막대그래프 1개 (`items` 4개, 하나는 `highlight: true`)
+   - 두 번째 (`column: 2`, `type: "table"`): 비교표 1개 (`headers` 3열, `rows` 3행)
+7. `idiom`: 사자성어 1개 (한자 4자, 읽기, 글자별 훈/음 4개, 5살용 뜻). 이미 쓴 사자성어 제외: {used_idioms}
+8. `proverb`: 속담 1개 (속담, 5살용 뜻). 이미 쓴 속담 제외: {used_proverbs}
+9. 배치:
+   - `column: 1`: 기사 3개 (첫 번째 기사만 `featured: true`)
+   - `column: 2`: 기사 3개 (`featured: false`)
+10. 반드시 유효한 JSON 객체만 출력하세요.
+
+[출력 JSON 스키마 예시]
+{{
+  "weather": "맑고 포근한 하루 · 물 자주 마셔요",
+  "cheerMessage": "민기야, ...",
+  "dailyMission": "오늘의 작은 미션: ...",
+  "articles": [
+    {{
+      "id": "science",
+      "category": "과학",
+      "column": 1,
+      "featured": true,
+      "imageCid": "C1",
+      "imageCaption": "사진 설명 (사진=연합뉴스)",
+      "title": "아이 눈높이 제목",
+      "summary": "한 줄 요약",
+      "body": ["문장1", "문장2", "문장3", "문장4"],
+      "words": [
+        {{"word": "본문속단어", "meaning": "5살용 쉬운 뜻"}}
+      ]
+    }}
+  ],
+  "charts": [
+    {{
+      "id": "chart-1",
+      "type": "bar",
+      "column": 1,
+      "title": "그래프 쏙쏙: ...",
+      "unit": "단위",
+      "items": [
+        {{"label": "항목1", "value": 10, "note": "10"}},
+        {{"label": "항목2", "value": 20, "note": "20", "highlight": true}}
+      ]
+    }},
+    {{
+      "id": "table-1",
+      "type": "table",
+      "column": 2,
+      "title": "표로 보는 오늘의 숫자",
+      "headers": ["주제", "숫자", "민기 눈높이 비교"],
+      "rows": [["...", "...", "..."]]
+    }}
+  ],
+  "idiom": {{
+    "hanja": "一石二鳥",
+    "reading": "일석이조",
+    "chars": [
+      {{"char": "一", "hun": "한", "eum": "일"}},
+      {{"char": "石", "hun": "돌", "eum": "석"}},
+      {{"char": "二", "hun": "두", "eum": "이"}},
+      {{"char": "鳥", "hun": "새", "eum": "조"}}
+    ],
+    "meaning": "..."
+  }},
+  "proverb": {{
+    "text": "...",
+    "meaning": "..."
+  }}
+}}
+
+[오늘의 실제 뉴스 후보]
+{cand_lines}
+"""
+
+
+def generate_today_issue(date_str: str | None = None) -> Path:
+    now_kst = dt.datetime.now(KST)
+    if not date_str:
+        date_str = now_kst.strftime("%Y-%m-%d")
+    target_dt = dt.date.fromisoformat(date_str)
+    weekday = WEEKDAYS_KO[target_dt.weekday()]
+
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY 환경 변수가 설정되지 않았습니다.")
+
+    candidates = fetch_rss_candidates()
+    if len(candidates) < 5:
+        raise RuntimeError("충분한 뉴스 후보를 수집하지 못했습니다.")
+
+    cand_map = {c["cid"]: c for c in candidates}
+    used_idioms, used_proverbs = load_used_wisdom()
+
+    from google import genai
+    from google.genai import types
+
+    client = genai.Client(api_key=api_key)
+    model_name = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    prompt = build_prompt(date_str, weekday, candidates, used_idioms, used_proverbs)
+
+    print(f"[Gemini 생성 요청] model={model_name}, date={date_str}")
+    resp = client.models.generate_content(
+        model=model_name,
+        contents=prompt,
+        config=types.GenerateContentConfig(
+            response_mime_type="application/json",
+            temperature=0.6,
+        ),
+    )
+
+    raw_json = resp.text.strip()
+    data = json.loads(raw_json)
+
+    # 발행 호수 계산
+    existing_index = {"latest": date_str, "issues": []}
+    if INDEX_PATH.exists():
+        existing_index = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
+    existing_map = {i["date"]: i for i in existing_index.get("issues", [])}
+    if date_str in existing_map:
+        issue_number = existing_map[date_str]["issueNumber"]
+    else:
+        max_num = max((i.get("issueNumber", 0) for i in existing_index.get("issues", [])), default=0)
+        issue_number = max_num + 1
+
+    # 실제 뉴스 사진 로컬 저장
+    media_dir = DOCS_DIR / "media" / date_str
+    media_dir.mkdir(parents=True, exist_ok=True)
+
+    final_articles = []
+    for i, art in enumerate(data.get("articles", [])[:6]):
+        cid = art.pop("imageCid", None)
+        caption = art.pop("imageCaption", "")
+        cand = cand_map.get(cid) if cid else None
+        img_obj = None
+        if cand and cand.get("imageUrl"):
+            ext = ".png" if cand["imageUrl"].lower().endswith(".png") else ".jpg"
+            img_name = f"art_{i + 1}_{art.get('id', 'news')}{ext}"
+            if download_image(cand["imageUrl"], media_dir / img_name):
+                img_obj = {
+                    "src": f"./media/{date_str}/{img_name}",
+                    "caption": caption or f"{art.get('title', '')} (사진=연합뉴스)",
+                    "credit": "연합뉴스",
+                }
+        art["image"] = img_obj
+        art["sourceUrl"] = cand["link"] if cand else ""
+        final_articles.append(art)
+
+    hero_preset = HERO_PRESETS[(issue_number - 1) % len(HERO_PRESETS)]
+    issue_payload = {
+        "date": date_str,
+        "weekday": weekday,
+        "issueNumber": issue_number,
+        "masthead": "민기 일보",
+        "subtitle": "5살 김민기를 위한 매일 아침 어린이 신문",
+        "weather": data.get("weather", "오늘도 씩씩하고 건강한 하루 보내요"),
+        "cheerMessage": data.get("cheerMessage", "민기야, 오늘도 멋진 하루 보내자!"),
+        "dailyMission": data.get("dailyMission", "오늘의 작은 미션: 가족에게 사랑한다고 말하기"),
+        "heroes": hero_preset,
+        "articles": final_articles,
+        "charts": data.get("charts", []),
+        "idiom": data.get("idiom", {}),
+        "proverb": data.get("proverb", {}),
+    }
+
+    ISSUES_DIR.mkdir(parents=True, exist_ok=True)
+    issue_path = ISSUES_DIR / f"{date_str}.json"
+    issue_path.write_text(json.dumps(issue_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # 아카이브 index.json 갱신
+    headline = final_articles[0]["title"] if final_articles else "오늘의 민기 일보"
+    existing_map[date_str] = {
+        "date": date_str,
+        "issueNumber": issue_number,
+        "headline": headline,
+        "pdf": f"./exports/{date_str}.pdf",
+        "png": f"./exports/{date_str}.png",
+    }
+    sorted_issues = sorted(existing_map.values(), key=lambda x: x["date"], reverse=True)
+    new_index = {"latest": sorted_issues[0]["date"], "issues": sorted_issues}
+    INDEX_PATH.write_text(json.dumps(new_index, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    print(f"[신문 JSON 생성 완료] {issue_path} (제{issue_number}호)")
+    return issue_path
+
+
+if __name__ == "__main__":
+    generate_today_issue()

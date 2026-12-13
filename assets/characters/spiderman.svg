@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="56" fill="#FFEBEE" stroke="#1565C0" stroke-width="3"/>
+  <!-- Head -->
+  <ellipse cx="60" cy="62" rx="31" ry="37" fill="#D32F2F" stroke="#0F2557" stroke-width="2.5"/>
+  <!-- Web lines -->
+  <g stroke="#212121" stroke-width="1.1" opacity="0.65" fill="none">
+    <line x1="60" y1="25" x2="60" y2="99"/>
+    <line x1="29" y1="62" x2="91" y2="62"/>
+    <line x1="38" y1="36" x2="82" y2="88"/>
+    <line x1="82" y1="36" x2="38" y2="88"/>
+    <ellipse cx="60" cy="62" rx="14" ry="17"/>
+    <ellipse cx="60" cy="62" rx="23" ry="27"/>
+  </g>
+  <!-- Big Expressive Eyes -->
+  <path d="M36 53 C42 46, 54 50, 56 62 C50 67, 40 65, 36 53 Z" fill="#FFFFFF" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M84 53 C78 46, 66 50, 64 62 C70 67, 80 65, 84 53 Z" fill="#FFFFFF" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>민기 일보 - A4 인쇄용</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/newspaper.css" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .dict-word {
+      background: transparent !important;
+      padding: 0 !important;
+      border-bottom: 0.9px dotted #0f2557 !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="printRoot"></div>
+  <script src="./js/renderer.js"></script>
+  <script>
+    (async () => {
+      const params = new URLSearchParams(location.search);
+      const dateParam = params.get('date');
+      let charManifest = {};
+      try {
+        const cmRes = await fetch('./characters/manifest.json');
+        if (cmRes.ok) charManifest = await cmRes.json();
+      } catch {}
+
+      let targetDate = dateParam;
+      if (!targetDate) {
+        const idx = await (await fetch('./data/index.json')).json();
+        targetDate = idx.latest;
+      }
+
+      const issue = await (await fetch(`./data/issues/${targetDate}.json`)).json();
+      const root = document.getElementById('printRoot');
+      root.innerHTML = window.MingiRenderer.renderA4Newspaper(issue, charManifest);
+
+      // A4 1장 자동 맞춤 (내용이 넘치면 폰트/간격 미세 축소)
+      const sheet = document.getElementById('a4Sheet');
+      const cols = sheet.querySelector('.np-columns');
+      let step = 0;
+      while (cols.scrollHeight > cols.clientHeight + 2 && step < 8) {
+        step++;
+        const scale = 1 - step * 0.035;
+        sheet.querySelectorAll('.np-body').forEach((el) => {
+          el.style.fontSize = `${(7.75 * scale).toFixed(2)}pt`;
+          el.style.lineHeight = `${Math.max(1.28, 1.44 - step * 0.025).toFixed(2)}`;
+        });
+        sheet.querySelectorAll('.np-photo').forEach((el) => {
+          const isSide = el.closest('.np-photo-wrap')?.classList.contains('side');
+          const base = isSide ? 22.5 : 28;
+          el.style.height = `${(base * scale).toFixed(1)}mm`;
+        });
+      }
+
+      // 모든 이미지 로드 완료 신호
+      const imgs = [...document.images];
+      await Promise.all(
+        imgs.map((img) =>
+          img.complete
+            ? Promise.resolve()
+            : new Promise((resolve) => {
+                img.onload = resolve;
+                img.onerror = resolve;
+              })
+        )
+      );
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      window.__PRINT_READY__ = true;
+    })();
+  </script>
+</body>
+</html>
