@@ -303,11 +303,19 @@ body {
 }
 
 .m-body {
-  font-size: 15.5px;
-  line-height: 1.72;
+  font-size: 16px;
+  line-height: 1.62;
   color: #111111;
   margin: 0;
   word-break: keep-all;
+}
+
+.m-line {
+  margin: 0 0 6px 0;
+}
+
+.m-line:last-child {
+  margin-bottom: 0;
 }
 
 .m-word-chips {

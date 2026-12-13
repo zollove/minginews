@@ -241,12 +241,20 @@
 }
 
 .np-body {
-  font-size: 7.75pt;
+  font-size: 8.1pt;
   line-height: 1.44;
   color: var(--ink-black);
-  text-align: justify;
+  text-align: left;
   word-break: keep-all;
   margin: 0;
+}
+
+.np-line {
+  margin: 0 0 0.75mm 0;
+}
+
+.np-line:last-child {
+  margin-bottom: 0;
 }
 
 .np-article::after {

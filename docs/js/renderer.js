@@ -28,27 +28,34 @@ window.MingiRenderer = (() => {
     return `./characters/${heroId}.svg`;
   }
 
-  // 본문 문장 배열에서 어려운 단어를 미니 사전 버튼으로 하이라이트
-  function renderBodyWithDictionary(sentences, words) {
-    const text = (sentences || []).join(' ');
-    let html = escapeHtml(text);
+  // 본문 문장 배열을 5살이 읽기 쉽게 한 문장씩 줄바꿈하여 렌더링 (어려운 단어는 미니 사전 버튼)
+  function renderBodyLines(sentences, words, lineClass = 'np-line') {
     const list = [...(words || [])].sort((a, b) => b.word.length - a.word.length);
+    const usedWordIdx = new Set();
 
-    list.forEach((item, idx) => {
-      const token = `__DICT_${idx}__`;
-      const escapedWord = escapeHtml(item.word);
-      if (html.includes(escapedWord)) {
-        html = html.replace(escapedWord, token);
-      }
-    });
-
-    list.forEach((item, idx) => {
-      const token = `__DICT_${idx}__`;
-      const btn = `<button type="button" class="dict-word" data-word="${escapeHtml(item.word)}" data-meaning="${escapeHtml(item.meaning)}">${escapeHtml(item.word)}</button>`;
-      html = html.replace(token, btn);
-    });
-
-    return html;
+    return (sentences || [])
+      .slice(0, 5)
+      .map((sentence) => {
+        let html = escapeHtml(sentence);
+        const matched = [];
+        list.forEach((item, idx) => {
+          if (usedWordIdx.has(idx)) return;
+          const escapedWord = escapeHtml(item.word);
+          if (html.includes(escapedWord)) {
+            const token = `__DICT_${idx}__`;
+            html = html.replace(escapedWord, token);
+            usedWordIdx.add(idx);
+            matched.push({ idx, item });
+          }
+        });
+        matched.forEach(({ idx, item }) => {
+          const token = `__DICT_${idx}__`;
+          const btn = `<button type="button" class="dict-word" data-word="${escapeHtml(item.word)}" data-meaning="${escapeHtml(item.meaning)}">${escapeHtml(item.word)}</button>`;
+          html = html.replace(token, btn);
+        });
+        return `<p class="${lineClass}">${html}</p>`;
+      })
+      .join('');
   }
 
   // SVG 가로 막대그래프 (인쇄 선명도 100%)
@@ -132,7 +139,7 @@ window.MingiRenderer = (() => {
           <h2 class="np-article-title">${escapeHtml(article.title)}</h2>
         </div>
         ${photoHtml}
-        <p class="np-body">${renderBodyWithDictionary(article.body, article.words)}</p>
+        <div class="np-body">${renderBodyLines(article.body, article.words, 'np-line')}</div>
       </article>
     `;
   }
@@ -281,7 +288,7 @@ window.MingiRenderer = (() => {
                    <div class="m-caption">${escapeHtml(article.image.caption || '')}</div>`
                 : ''
             }
-            <p class="m-body">${renderBodyWithDictionary(article.body, article.words)}</p>
+            <div class="m-body">${renderBodyLines(article.body, article.words, 'm-line')}</div>
             ${
               chips
                 ? `<div class="m-word-chips"><span class="m-word-chips-label">미니 사전:</span>${chips}</div>`
