@@ -1,17 +1,10 @@
 {
-  "latest": "2026-12-14",
+  "latest": "2026-12-13",
   "issues": [
-    {
-      "date": "2026-12-14",
-      "issueNumber": 2,
-      "headline": "똑똑한 AI 반도체에 쑥쑥 투자해요",
-      "pdf": "./exports/2026-12-14.pdf",
-      "png": "./exports/2026-12-14.png"
-    },
     {
       "date": "2026-12-13",
       "issueNumber": 1,
-      "headline": "컴퓨터를 똑똑하게 만드는 반도체 이야기",
+      "headline": "운전하는 사람 없이 스스로 달리는 똑똑한 택시가 서울에 나타났어요!",
       "pdf": "./exports/2026-12-13.pdf",
       "png": "./exports/2026-12-13.png"
     }
