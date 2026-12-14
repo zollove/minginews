@@ -2,8 +2,10 @@ name: Daily Mingi News (08:00 KST)
 
 on:
   schedule:
-    # 매일 오전 7:45 KST (UTC 22:45) 자동 실행
-    - cron: '45 22 * * *'
+    # GitHub Actions 지연/누락 방지를 위해 비인기 분(minute) 3회 백업 스케줄 (한국시간 07:19, 07:43, 08:02)
+    - cron: '19 22 * * *'
+    - cron: '43 22 * * *'
+    - cron: '02 23 * * *'
   workflow_dispatch:
     inputs:
       date:
@@ -27,33 +29,54 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check if today's issue already exists
+        id: check
+        run: |
+          TODAY_KST=$(TZ=Asia/Seoul date +%Y-%m-%d)
+          if [ "${{ github.event_name }}" = "schedule" ] \
+             && [ -f "docs/data/issues/${TODAY_KST}.json" ] \
+             && [ -f "docs/exports/${TODAY_KST}.pdf" ] \
+             && [ -f "docs/exports/${TODAY_KST}.png" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "오늘(${TODAY_KST}) 민기 일보가 이미 발행되어 백업 실행을 건너뜁니다."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up Python 3.11
+        if: steps.check.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
       - name: Install Korean fonts (Noto CJK)
+        if: steps.check.outputs.skip != 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y fonts-noto-cjk fonts-noto-color-emoji
 
       - name: Install Python dependencies & Playwright Chromium
+        if: steps.check.outputs.skip != 'true'
         run: |
           pip install -r requirements.txt
           playwright install chromium
 
       - name: Generate today's newspaper and render A4 PDF & PNG
+        if: steps.check.outputs.skip != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash-lite
         run: |
           if [ -n "${{ github.event.inputs.date }}" ]; then
             python scripts/build_issue.py --generate --date "${{ github.event.inputs.date }}"
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            python scripts/build_issue.py --generate --skip-if-exists
           else
             python scripts/build_issue.py --generate
           fi
 
       - name: Commit updated newspaper & exports
+        if: steps.check.outputs.skip != 'true'
         run: |
           git config user.name "Mingi News Bot"
           git config user.email "mingi-news-bot@users.noreply.github.com"
@@ -66,10 +89,12 @@ jobs:
           fi
 
       - name: Upload GitHub Pages artifact
+        if: steps.check.outputs.skip != 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs
 
       - name: Deploy to GitHub Pages
+        if: steps.check.outputs.skip != 'true'
         id: deployment
         uses: actions/deploy-pages@v4
