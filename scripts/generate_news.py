@@ -288,6 +288,52 @@ def build_prompt(date_str: str, weekday: str, candidates: list[dict], used_idiom
 """
 
 
+def collect_existing_issues() -> dict[str, dict]:
+    """docs/data/issues/*.json 폴더를 직접 스캔해 모든 발행 호수를 복원·유지합니다."""
+    issue_map: dict[str, dict] = {}
+    if INDEX_PATH.exists():
+        try:
+            idx = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
+            for item in idx.get("issues", []):
+                if item.get("date"):
+                    issue_map[item["date"]] = item
+        except Exception:
+            pass
+
+    if ISSUES_DIR.exists():
+        for p in sorted(ISSUES_DIR.glob("*.json")):
+            try:
+                d = json.loads(p.read_text(encoding="utf-8"))
+                dt_str = d.get("date") or p.stem
+                articles = d.get("articles") or []
+                headline = articles[0].get("title", "오늘의 민기 일보") if articles else "오늘의 민기 일보"
+                issue_map[dt_str] = {
+                    "date": dt_str,
+                    "issueNumber": int(d.get("issueNumber") or 0),
+                    "headline": headline,
+                    "pdf": f"./exports/{dt_str}.pdf",
+                    "png": f"./exports/{dt_str}.png",
+                }
+            except Exception:
+                pass
+    return issue_map
+
+
+def resolve_issue_number(date_str: str, existing_map: dict[str, dict]) -> int:
+    """날짜별 발행 호수를 결정합니다. 다른 날짜와 호수가 겹치면 새 호수를 부여합니다."""
+    other_numbers = {
+        info.get("issueNumber", 0)
+        for d, info in existing_map.items()
+        if d != date_str and info.get("issueNumber")
+    }
+    if date_str in existing_map:
+        cur_num = existing_map[date_str].get("issueNumber", 0)
+        if cur_num and cur_num not in other_numbers:
+            return cur_num
+    max_num = max((info.get("issueNumber", 0) for info in existing_map.values()), default=0)
+    return max_num + 1
+
+
 def generate_today_issue(date_str: str | None = None) -> Path:
     now_kst = dt.datetime.now(KST)
     if not date_str:
@@ -326,16 +372,9 @@ def generate_today_issue(date_str: str | None = None) -> Path:
     raw_json = resp.text.strip()
     data = json.loads(raw_json)
 
-    # 발행 호수 계산
-    existing_index = {"latest": date_str, "issues": []}
-    if INDEX_PATH.exists():
-        existing_index = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
-    existing_map = {i["date"]: i for i in existing_index.get("issues", [])}
-    if date_str in existing_map:
-        issue_number = existing_map[date_str]["issueNumber"]
-    else:
-        max_num = max((i.get("issueNumber", 0) for i in existing_index.get("issues", [])), default=0)
-        issue_number = max_num + 1
+    # 발행 호수 계산 (폴더 내 모든 과거 신문 JSON 기준)
+    existing_map = collect_existing_issues()
+    issue_number = resolve_issue_number(date_str, existing_map)
 
     # 실제 뉴스 사진 로컬 저장
     media_dir = DOCS_DIR / "media" / date_str
