@@ -1,6 +1,13 @@
 {
-  "latest": "2026-12-13",
+  "latest": "2026-12-15",
   "issues": [
+    {
+      "date": "2026-12-15",
+      "issueNumber": 2,
+      "headline": "빛 알갱이를 쏙쏙 쏘는 신기한 양자컴퓨터!",
+      "pdf": "./exports/2026-12-15.pdf",
+      "png": "./exports/2026-12-15.png"
+    },
     {
       "date": "2026-12-13",
       "issueNumber": 1,
