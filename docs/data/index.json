@@ -1,6 +1,13 @@
 {
-  "latest": "2026-12-15",
+  "latest": "2026-12-16",
   "issues": [
+    {
+      "date": "2026-12-16",
+      "issueNumber": 4,
+      "headline": "원전에서 슝 하고 소리가 나요",
+      "pdf": "./exports/2026-12-16.pdf",
+      "png": "./exports/2026-12-16.png"
+    },
     {
       "date": "2026-12-15",
       "issueNumber": 3,
