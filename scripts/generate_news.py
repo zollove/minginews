@@ -14,6 +14,7 @@ import json
 import os
 import random
 import re
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -107,12 +108,21 @@ def fetch_rss_candidates() -> list[dict]:
     idx = 1
 
     for feed_cat, url in RSS_FEEDS.items():
+        raw = None
+        for attempt in range(2):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (MingiNewsBot/1.0)"})
+                raw = urllib.request.urlopen(req, timeout=15).read()
+                break
+            except Exception as exc:
+                print(f"[RSS 경고] {feed_cat} 피드 수집 시도 {attempt + 1} 실패: {exc}")
+                time.sleep(2)
+        if not raw:
+            continue
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (MingiNewsBot/1.0)"})
-            raw = urllib.request.urlopen(req, timeout=12).read()
             root = ET.fromstring(raw)
         except Exception as exc:
-            print(f"[RSS 경고] {feed_cat} 피드 수집 실패: {exc}")
+            print(f"[RSS 경고] {feed_cat} XML 파싱 실패: {exc}")
             continue
 
         picked_for_cat = 0
@@ -334,6 +344,21 @@ def resolve_issue_number(date_str: str, existing_map: dict[str, dict]) -> int:
     return max_num + 1
 
 
+def parse_json_response(raw_text: str) -> dict:
+    text = (raw_text or "").strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:json)?\s*", "", text)
+        text = re.sub(r"\s*```$", "", text)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        start = text.find("{")
+        end = text.rfind("}")
+        if start != -1 and end > start:
+            return json.loads(text[start : end + 1])
+        raise
+
+
 def generate_today_issue(date_str: str | None = None) -> Path:
     now_kst = dt.datetime.now(KST)
     if not date_str:
@@ -356,21 +381,40 @@ def generate_today_issue(date_str: str | None = None) -> Path:
     from google.genai import types
 
     client = genai.Client(api_key=api_key)
-    model_name = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    primary_model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    attempt_plan = [
+        (primary_model, 8),
+        ("gemini-3.5-flash", 15),
+        (primary_model, 25),
+        (primary_model, 35),
+        (primary_model, 0),
+    ]
     prompt = build_prompt(date_str, weekday, candidates, used_idioms, used_proverbs)
 
-    print(f"[Gemini 생성 요청] model={model_name}, date={date_str}")
-    resp = client.models.generate_content(
-        model=model_name,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            temperature=0.6,
-        ),
-    )
+    data = None
+    last_err: Exception | None = None
+    for attempt, (model_name, wait_sec) in enumerate(attempt_plan, start=1):
+        try:
+            print(f"[Gemini 생성 요청 #{attempt}] model={model_name}, date={date_str}")
+            resp = client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    temperature=0.6,
+                ),
+            )
+            data = parse_json_response(resp.text or "")
+            break
+        except Exception as exc:
+            last_err = exc
+            print(f"[Gemini 오류 #{attempt} ({model_name})] {type(exc).__name__}: {exc}")
+            if wait_sec > 0:
+                print(f"[재시도 대기] {wait_sec}초 후 다시 시도합니다...")
+                time.sleep(wait_sec)
 
-    raw_json = resp.text.strip()
-    data = json.loads(raw_json)
+    if data is None:
+        raise RuntimeError(f"Gemini 기사 생성 {len(attempt_plan)}회 시도 모두 실패: {last_err}")
 
     # 발행 호수 계산 (폴더 내 모든 과거 신문 JSON 기준)
     existing_map = collect_existing_issues()
