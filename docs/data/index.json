@@ -1,6 +1,13 @@
 {
-  "latest": "2026-12-16",
+  "latest": "2026-12-17",
   "issues": [
+    {
+      "date": "2026-12-17",
+      "issueNumber": 5,
+      "headline": "비행기 두대가 짠 하고 하나로 만났어요!",
+      "pdf": "./exports/2026-12-17.pdf",
+      "png": "./exports/2026-12-17.png"
+    },
     {
       "date": "2026-12-16",
       "issueNumber": 4,
