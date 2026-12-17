@@ -1,0 +1,283 @@
+{
+  "date": "2026-12-18",
+  "weekday": "금요일",
+  "issueNumber": 6,
+  "masthead": "민기 일보",
+  "subtitle": "5살 김민기를 위한 매일 아침 어린이 신문",
+  "weather": "맑고 포근한 하루 · 물 자주 마셔요",
+  "cheerMessage": "민기야, 오늘도 신나는 마음으로 멋진 하루를 시작해 보자!",
+  "dailyMission": "오늘의 미션: 오늘 배운 새로운 단어 가족에게 자랑하기",
+  "heroes": {
+    "headerLeft": {
+      "id": "blackpanther",
+      "label": "블랙팬서",
+      "speech": "멋쟁이 민기!"
+    },
+    "headerRight": {
+      "id": "doctorstrange",
+      "label": "닥터 스트레인지",
+      "speech": "지혜 반짝!"
+    },
+    "cornerBottomLeft": {
+      "id": "scarletwitch",
+      "label": "스칼렛 위치",
+      "speech": "행복 가득!"
+    },
+    "cornerBottomRight": {
+      "id": "spiderman",
+      "label": "스파이더맨",
+      "speech": "야호 신난다!"
+    }
+  },
+  "articles": [
+    {
+      "id": "science",
+      "category": "과학",
+      "column": 1,
+      "featured": true,
+      "title": "할아버지도 챗GPT 배워요",
+      "summary": "어르신들이 인공지능을 배워요.",
+      "body": [
+        "할머니와 할아버지도 인공지능을 공부해요.",
+        "서울에 사는 어르신들이 신기한 AI를 배웠어요.",
+        "똑똑한 챗GPT에게 궁금한 것을 물어보지요.",
+        "버튼을 꾹 누르면 대답이 척척 나와요.",
+        "우리 민기도 나중에 AI랑 재미있게 놀아볼까요?"
+      ],
+      "words": [
+        {
+          "word": "인공지능",
+          "meaning": "사람처럼 생각하고 대답하는 똑똑한 컴퓨터 기술이에요."
+        }
+      ],
+      "image": {
+        "src": "./media/2026-12-18/art_1_science.jpg",
+        "caption": "인공지능을 배우는 사람들 (사진=연합뉴스)",
+        "credit": "연합뉴스"
+      },
+      "sourceUrl": "https://www.yna.co.kr/view/AKR20261217172700004"
+    },
+    {
+      "id": "current",
+      "category": "시사",
+      "column": 1,
+      "featured": false,
+      "title": "책 속으로 떠나는 겨울 여행",
+      "summary": "서울책보고에서 겨울 기획전이 열려요.",
+      "body": [
+        "찬바람이 쌩쌩 부는 겨울이 찾아왔어요.",
+        "따뜻한 실내에서 책을 읽는 곳이 있답니다.",
+        "서울책보고에서 재미있는 겨울 잔치가 열려요.",
+        "알록달록 예쁜 책들이 민기를 기다려요.",
+        "스르륵 책장을 넘기면 마음까지 따뜻해져요."
+      ],
+      "words": [
+        {
+          "word": "기획전",
+          "meaning": "어떤 특별한 주제를 정해서 사람들에게 보여주는 행사에요."
+        }
+      ],
+      "image": {
+        "src": "./media/2026-12-18/art_2_current.jpg",
+        "caption": "서울책보고 겨울기획전 (사진=연합뉴스)",
+        "credit": "연합뉴스"
+      },
+      "sourceUrl": "https://www.yna.co.kr/view/AKR20261217174600004"
+    },
+    {
+      "id": "economy",
+      "category": "경제",
+      "column": 1,
+      "featured": false,
+      "title": "사라진 버블티를 구출해요",
+      "summary": "손님들이 직접 가게를 살렸어요.",
+      "body": [
+        "민기가 좋아하는 달콤한 버블티 가게가 있어요.",
+        "가게가 문을 닫을 위기에 처했었답니다.",
+        "하지만 손님들이 똘똘 뭉쳐서 도와주었어요.",
+        "다시 힘을 내서 맛있는 음료를 만들어요.",
+        "함께 도우면 어려운 일도 척척 해결돼요."
+      ],
+      "words": [
+        {
+          "word": "소비자",
+          "meaning": "가게에서 맛있는 간식이나 물건을 사서 쓰는 사람들이에요."
+        }
+      ],
+      "image": {
+        "src": "./media/2026-12-18/art_3_economy.jpg",
+        "caption": "아마스빈 매장 모습 (사진=연합뉴스)",
+        "credit": "연합뉴스"
+      },
+      "sourceUrl": "https://www.yna.co.kr/view/AKR20261217178800030"
+    },
+    {
+      "id": "culture",
+      "category": "문화",
+      "column": 2,
+      "featured": false,
+      "title": "최고로 멋진 어린이 독서관",
+      "summary": "울산어린이독서체험관이 상을 받았어요.",
+      "body": [
+        "책을 읽는 멋진 공간이 상을 받았어요.",
+        "울산어린이독서체험관이 아주 예쁜 곳이래요.",
+        "알록달록 책 놀이터가 마법처럼 펼쳐져요.",
+        "편안하게 누워서 그림책을 볼 수 있지요.",
+        "우리 민기도 꼭 한번 놀러 가고 싶어져요."
+      ],
+      "words": [
+        {
+          "word": "체험관",
+          "meaning": "직접 눈으로 보고 만지면서 재미있게 배울 수 있는 곳이에요."
+        }
+      ],
+      "image": {
+        "src": "./media/2026-12-18/art_4_culture.jpg",
+        "caption": "울산어린이독서체험관 (사진=연합뉴스)",
+        "credit": "연합뉴스"
+      },
+      "sourceUrl": "https://www.yna.co.kr/view/AKR20261217180700057"
+    },
+    {
+      "id": "sports",
+      "category": "스포츠",
+      "column": 2,
+      "featured": false,
+      "title": "태극전사 형들의 신나는 승리",
+      "summary": "축구 대표팀이 일본을 이겼어요.",
+      "body": [
+        "대한민국 18세 이하 축구 형들이 힘을 냈어요.",
+        "초록색 그라운드 위를 씽씽 달려갔지요.",
+        "축구공을 뻥 차서 골인하고 환하게 웃었어요.",
+        "일본과의 경기에서 3 대 1로 멋지게 이겼답니다.",
+        "열심히 달린 형들에게 박수를 쳐셔요."
+      ],
+      "words": [
+        {
+          "word": "대표팀",
+          "meaning": "나라를 위해서 가장 축구를 잘하는 선수들이 모인 팀이에요."
+        }
+      ],
+      "image": {
+        "src": "./media/2026-12-18/art_5_sports.jpg",
+        "caption": "축구 대표팀 경기 모습 (사진=연합뉴스)",
+        "credit": "연합뉴스"
+      },
+      "sourceUrl": "https://www.yna.co.kr/view/AKR20261217189000007"
+    },
+    {
+      "id": "history",
+      "category": "역사",
+      "column": 2,
+      "featured": false,
+      "title": "하늘을 날고 싶었던 옛사람들",
+      "summary": "최초의 비행기가 하늘을 날았어요.",
+      "body": [
+        "아주 오래전 12월 17일에 특별한 일이 있었어요.",
+        "라이트 형제가 커다란 비행기를 만들었지요.",
+        "처음으로 하늘을 붕붕 날아오른 날이에요.",
+        "새처럼 하늘을 날고 싶었던 꿈이 이루어졌어요.",
+        "우리 민기에게도 멋진 꿈이 무럭무럭 자라나요."
+      ],
+      "words": [
+        {
+          "word": "비행기",
+          "meaning": "새처럼 커다란 날개를 활짝 펴고 하늘을 날아가는 탈것이에요."
+        }
+      ],
+      "image": null,
+      "sourceUrl": ""
+    }
+  ],
+  "charts": [
+    {
+      "id": "chart-1",
+      "type": "bar",
+      "column": 1,
+      "title": "그래프 쏙쏙: 요요일별 우리 동네 날씨",
+      "unit": "도",
+      "items": [
+        {
+          "label": "월요일",
+          "value": 5,
+          "note": "5도"
+        },
+        {
+          "label": "수요일",
+          "value": 3,
+          "note": "3도"
+        },
+        {
+          "label": "금요일",
+          "value": 7,
+          "note": "7도",
+          "highlight": true
+        },
+        {
+          "label": "일요일",
+          "value": 4,
+          "note": "4도"
+        }
+      ]
+    },
+    {
+      "id": "table-1",
+      "type": "table",
+      "column": 2,
+      "title": "표로 보는 오늘의 숫자",
+      "headers": [
+        "분야",
+        "숫자",
+        "민기 눈높이 비교"
+      ],
+      "rows": [
+        [
+          "과학",
+          "1만명",
+          "유치원 친구들보다 훨씬 많아요"
+        ],
+        [
+          "문화",
+          "1등",
+          "최우수상을 받은 멋진 독서관"
+        ],
+        [
+          "스포츠",
+          "3골",
+          "축구 형들이 넣은 신나는 골"
+        ]
+      ]
+    }
+  ],
+  "idiom": {
+    "hanja": "首구초심",
+    "reading": "수구초심",
+    "chars": [
+      {
+        "char": "首",
+        "hun": "머리",
+        "eum": "수"
+      },
+      {
+        "char": "丘",
+        "hun": "언덕",
+        "eum": "구"
+      },
+      {
+        "char": "初",
+        "hun": "처음",
+        "eum": "초"
+      },
+      {
+        "char": "心",
+        "hun": "마음",
+        "eum": "심"
+      }
+    ],
+    "meaning": "고향을 그리워하는 따뜻하고 예쁜 마음을 뜻해요."
+  },
+  "proverb": {
+    "text": "시작이 반이다",
+    "meaning": "어떤 일이든 용기 내어 먼저 시작하면 절반은 해낸 것과 같아요."
+  }
+}

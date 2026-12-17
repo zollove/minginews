@@ -1,6 +1,13 @@
 {
-  "latest": "2026-12-17",
+  "latest": "2026-12-18",
   "issues": [
+    {
+      "date": "2026-12-18",
+      "issueNumber": 6,
+      "headline": "할아버지도 챗GPT 배워요",
+      "pdf": "./exports/2026-12-18.pdf",
+      "png": "./exports/2026-12-18.png"
+    },
     {
       "date": "2026-12-17",
       "issueNumber": 5,
