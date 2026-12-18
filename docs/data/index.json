@@ -1,6 +1,13 @@
 {
-  "latest": "2026-12-18",
+  "latest": "2026-12-19",
   "issues": [
+    {
+      "date": "2026-12-19",
+      "issueNumber": 7,
+      "headline": "똑똑한 컴퓨터가 동물의 비밀을 찾아요",
+      "pdf": "./exports/2026-12-19.pdf",
+      "png": "./exports/2026-12-19.png"
+    },
     {
       "date": "2026-12-18",
       "issueNumber": 6,
