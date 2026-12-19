@@ -1,6 +1,13 @@
 {
-  "latest": "2026-12-19",
+  "latest": "2026-12-20",
   "issues": [
+    {
+      "date": "2026-12-20",
+      "issueNumber": 8,
+      "headline": "우리나라 핸드폰 인터넷이 세계에서 제일 빨라요!",
+      "pdf": "./exports/2026-12-20.pdf",
+      "png": "./exports/2026-12-20.png"
+    },
     {
       "date": "2026-12-19",
       "issueNumber": 7,
