@@ -1,6 +1,13 @@
 {
-  "latest": "2026-12-20",
+  "latest": "2026-12-21",
   "issues": [
+    {
+      "date": "2026-12-21",
+      "issueNumber": 9,
+      "headline": "반짝반짝 AI 반도체로 세상을 더 똑똑하게 만들어요",
+      "pdf": "./exports/2026-12-21.pdf",
+      "png": "./exports/2026-12-21.png"
+    },
     {
       "date": "2026-12-20",
       "issueNumber": 8,
