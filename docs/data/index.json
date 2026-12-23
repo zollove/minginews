@@ -1,6 +1,13 @@
 {
-  "latest": "2026-12-23",
+  "latest": "2026-12-24",
   "issues": [
+    {
+      "date": "2026-12-24",
+      "issueNumber": 12,
+      "headline": "똑똑한 인공지능이 멋진 상을 받았어요!",
+      "pdf": "./exports/2026-12-24.pdf",
+      "png": "./exports/2026-12-24.png"
+    },
     {
       "date": "2026-12-23",
       "issueNumber": 11,
