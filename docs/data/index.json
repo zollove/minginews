@@ -1,6 +1,13 @@
 {
-  "latest": "2026-12-24",
+  "latest": "2026-12-25",
   "issues": [
+    {
+      "date": "2026-12-25",
+      "issueNumber": 13,
+      "headline": "손가락에 쏙 끼우는 신기한 스마트링!",
+      "pdf": "./exports/2026-12-25.pdf",
+      "png": "./exports/2026-12-25.png"
+    },
     {
       "date": "2026-12-24",
       "issueNumber": 12,
