@@ -1,6 +1,13 @@
 {
-  "latest": "2026-12-25",
+  "latest": "2026-12-26",
   "issues": [
+    {
+      "date": "2026-12-26",
+      "issueNumber": 14,
+      "headline": "튼튼한 방패로 컴퓨터를 안전하게 지켜요",
+      "pdf": "./exports/2026-12-26.pdf",
+      "png": "./exports/2026-12-26.png"
+    },
     {
       "date": "2026-12-25",
       "issueNumber": 13,
