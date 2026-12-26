@@ -1,6 +1,13 @@
 {
-  "latest": "2026-12-26",
+  "latest": "2026-12-27",
   "issues": [
+    {
+      "date": "2026-12-27",
+      "issueNumber": 15,
+      "headline": "똑똑한 AI 비서가 전화를 대신 받아요",
+      "pdf": "./exports/2026-12-27.pdf",
+      "png": "./exports/2026-12-27.png"
+    },
     {
       "date": "2026-12-26",
       "issueNumber": 14,
